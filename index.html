@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STATE BANK OF INDIA - Receipt</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background-color: #f38b00;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    animation: fadeDown 1s ease-in-out;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .main-layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+  }
+
+  .photo-box, .sidebar, header div:last-child {
+    text-align: center;
+    position: relative;
+  }
+
+  .img-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+
+  .img-wrapper img {
+    width: 250px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+  }
+
+  .img-wrapper:hover img {
+    transform: scale(1.02);
+  }
+
+  .delete-btn {
+    display: none;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .img-wrapper:hover .delete-btn {
+    display: block;
+  }
+
+  .upload-btn {
+    display: inline-block;
+    margin: 8px 0 15px 0;
+    padding: 6px 12px;
+    background-color: #f38b00;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+  }
+  .upload-btn:hover {
+    background-color: #d67800;
+  }
+
+  .details-box {
+    flex: 2 1 500px;
+    background-color: #fff8f0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    line-height: 1.6;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+    animation: fadeIn 1.4s ease-in-out;
+  }
+
+  .details-box h2 {
+    color: #333;
+    font-size: 22px;
+    border-bottom: 2px solid #f38b00;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+  }
+
+  .details-box p {
+    margin: 8px 0;
+    font-size: 16px;
+  }
+
+  .highlight {
+    color: red;
+    font-weight: bold;
+  }
+
+  .note {
+    background-color: #ffffcc;
+    border-left: 5px solid #f38b00;
+    padding: 10px;
+    margin-top: 15px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+    color: #888;
+    margin-top: 30px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>STATE BANK OF INDIA</div>
+  <div>
+    <div class="img-wrapper">
+      <img id="topLogo" src="top-logo.jpg" alt="Top Logo">
+      <button class="delete-btn" onclick="deleteImage('topLogo', this)">×</button>
+    </div>
+    <br>
+    <input type="file" accept="image/*" class="upload-btn" onchange="previewImage(event, 'topLogo', this)">
+  </div>
+</header>
+
+<div class="main-layout">
+  <!-- Left Photo -->
+  <div class="photo-box">
+    <div class="img-wrapper">
+      <img id="mainPhoto" src="your-photo.jpg" alt="Account Holder Photo">
+      <button class="delete-btn" onclick="deleteImage('mainPhoto', this)">×</button>
+    </div>
+    <br>
+    <input type="file" accept="image/*" class="upload-btn" onchange="previewImage(event, 'mainPhoto', this)">
+    <p><strong>Account Holder:</strong> <span contenteditable="true">RAHANA RAZAK</span></p>
+  </div>
+
+  <!-- Details -->
+  <div class="details-box">
+    <h2>MONEY TRANSFER RECEIPT</h2>
+    <p><strong>Beneficiary Account No:</strong> <span contenteditable="true">3382149794</span></p>
+    <p><strong>Transaction Decline:</strong> <span contenteditable="true">₹5,55,250</span></p>
+    <p><strong>IFSC Code:</strong> <span contenteditable="true">CBIN0280582</span></p>
+    <p><strong>Date:</strong> <span contenteditable="true">Nov 07, 2025</span></p>
+    <p><strong>Cashier Code:</strong> <span contenteditable="true">33225487899</span></p>
+    <p><strong>Status:</strong> <span contenteditable="true" class="highlight">Pending</span></p>
+    <p><strong>Tax Text Complete:</strong> <span contenteditable="true">₹55,000</span></p>
+
+    <div class="note">
+      <strong>Note:</strong> <span contenteditable="true">Online transaction pending. Please verify your account status.</span>
+    </div>
+
+    <p style="margin-top: 15px; font-weight: bold; color: green;">
+      Status: <span contenteditable="true">SUCCESSFUL</span>
+    </p>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="img-wrapper">
+      <img id="side1" src="sidebar1.jpg" alt="Sidebar Image 1">
+      <button class="delete-btn" onclick="deleteImage('side1', this)">×</button>
+    </div>
+    <input type="file" accept="image/*" class="upload-btn" onchange="previewImage(event, 'side1', this)">
+
+    <div class="img-wrapper">
+      <img id="side2" src="sidebar2.jpg" alt="Sidebar Image 2">
+      <button class="delete-btn" onclick="deleteImage('side2', this)">×</button>
+    </div>
+    <input type="file" accept="image/*" class="upload-btn" onchange="previewImage(event, 'side2', this)">
+
+    <div class="img-wrapper">
+      <img id="side3" src="sidebar3.jpg" alt="Sidebar Image 3">
+      <button class="delete-btn" onclick="deleteImage('side3', this)">×</button>
+    </div>
+    <input type="file" accept="image/*" class="upload-btn" onchange="previewImage(event, 'side3', this)">
+
+    <div class="img-wrapper">
+      <img id="side4" src="sidebar4.jpg" alt="Sidebar Image 4">
+      <button class="delete-btn" onclick="deleteImage('side4', this)">×</button>
+    </div>
+    <input type="file" accept="image/*" class="upload-btn" onchange="previewImage(event, 'side4', this)">
+  </div>
+</div>
+
+<footer>© STATE BANK OF INDIA | 24/7 Online Banking</footer>
+
+<script>
+  function previewImage(event, id, button) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById(id).src = e.target.result;
+        button.style.display = 'none'; // hide upload button after upload
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function deleteImage(id, btn) {
+    const img = document.getElementById(id);
+    const parent = btn.closest('.img-wrapper').nextElementSibling;
+    img.src = ''; // clear image
+    btn.style.display = 'none'; // hide delete
+    parent.style.display = 'inline-block'; // show upload button again
+  }
+</script>
+
+</body>
+</html>
